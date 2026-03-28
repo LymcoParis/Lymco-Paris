@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lymco – Cabinet de Recrutement IT & Corporate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1E3040;
+    --red: #E8231A;
+    --gold: #F0C94A;
+    --white: #ffffff;
+    --off-white: #F8F7F4;
+    --light-gray: #EFF0F0;
+    --mid-gray: #8A9099;
+    --dark-gray: #2C3642;
+    --navy-light: #2A4258;
+    --navy-faint: #EDF1F5;
+    --red-light: #FFF0EF;
+    --gold-light: #FFFBEE;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { font-family: 'Syne', sans-serif; }
+
+  /* ───── NAV ───── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 72px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(30,48,64,0.08);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 24px rgba(30,48,64,0.08); }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo svg { height: 40px; }
+  .nav-logo-text { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 22px; color: var(--navy); letter-spacing: -0.5px; }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    text-decoration: none; color: var(--navy);
+    font-size: 15px; font-weight: 400;
+    opacity: 0.7; transition: opacity .2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--navy); color: white;
+    border: none; padding: 10px 22px;
+    border-radius: 50px; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    text-decoration: none; transition: background .2s, transform .15s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--navy-light); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--navy); border-radius: 2px; transition: .3s; }
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; background: white;
+    z-index: 99; padding: 90px 8% 40px;
+    flex-direction: column; gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 600; color: var(--navy); text-decoration: none; }
+
+  /* ───── HERO ───── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 5% 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: var(--off-white);
+  }
+  .hero-blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.55;
+  }
+  .hero-blob-1 {
+    width: 600px; height: 600px;
+    top: -150px; right: -100px;
+    background: radial-gradient(circle, #E8231A22 0%, transparent 70%);
+    animation: floatBlob 8s ease-in-out infinite;
+  }
+  .hero-blob-2 {
+    width: 400px; height: 400px;
+    bottom: -80px; left: 20%;
+    background: radial-gradient(circle, #F0C94A33 0%, transparent 70%);
+    animation: floatBlob 11s ease-in-out infinite reverse;
+  }
+  .hero-blob-3 {
+    width: 500px; height: 500px;
+    top: 30%; left: -100px;
+    background: radial-gradient(circle, #1E304011 0%, transparent 70%);
+    animation: floatBlob 9s ease-in-out infinite 2s;
+  }
+  @keyframes floatBlob {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(20px, -30px) scale(1.05); }
+    66% { transform: translate(-15px, 20px) scale(0.97); }
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 760px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white; border: 1px solid rgba(30,48,64,0.12);
+    border-radius: 50px; padding: 6px 16px 6px 10px;
+    font-size: 13px; color: var(--mid-gray); margin-bottom: 28px;
+    animation: fadeUp .7s ease both;
+  }
+  .hero-badge-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--red); animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 78px);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -2px; color: var(--navy);
+    animation: fadeUp .7s ease .1s both;
+  }
+  .hero h1 em { font-style: normal; color: var(--red); }
+  .hero-sub {
+    margin-top: 24px; font-size: clamp(16px, 1.8vw, 19px);
+    font-weight: 300; color: var(--mid-gray); line-height: 1.6;
+    max-width: 520px;
+    animation: fadeUp .7s ease .2s both;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    margin-top: 40px;
+    animation: fadeUp .7s ease .3s both;
+  }
+  .btn-primary {
+    background: var(--navy); color: white;
+    padding: 16px 32px; border-radius: 50px;
+    font-size: 15px; font-weight: 500;
+    text-decoration: none; transition: all .2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--navy-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(30,48,64,0.2); }
+  .btn-secondary {
+    background: white; color: var(--navy);
+    padding: 16px 32px; border-radius: 50px;
+    font-size: 15px; font-weight: 500;
+    text-decoration: none; border: 1.5px solid rgba(30,48,64,0.2);
+    transition: all .2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: var(--navy); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 64px;
+    animation: fadeUp .7s ease .4s both;
+  }
+  .stat-item { }
+  .stat-number { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 700; color: var(--navy); line-height: 1; }
+  .stat-number span { color: var(--red); }
+  .stat-label { font-size: 13px; color: var(--mid-gray); margin-top: 4px; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    animation: fadeUp .9s ease .2s both;
+  }
+  .hero-card-stack { position: relative; width: 340px; }
+  .floating-card {
+    background: white; border-radius: 20px;
+    padding: 20px 24px; box-shadow: 0 12px 40px rgba(30,48,64,0.1);
+    border: 1px solid rgba(30,48,64,0.06);
+  }
+  .fc-main { position: relative; z-index: 3; }
+  .fc-bg1 {
+    position: absolute; top: -12px; right: -12px; left: 12px;
+    border-radius: 20px; background: #EDF1F5;
+    height: calc(100% + 12px); z-index: 2;
+    box-shadow: 0 8px 24px rgba(30,48,64,0.06);
+  }
+  .fc-bg2 {
+    position: absolute; top: -22px; right: -22px; left: 22px;
+    border-radius: 20px; background: #E2E8EF;
+    height: calc(100% + 22px); z-index: 1;
+    box-shadow: 0 4px 16px rgba(30,48,64,0.04);
+  }
+  .fc-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .fc-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700;
+    color: white; background: var(--navy); flex-shrink: 0;
+  }
+  .fc-name { font-weight: 600; font-size: 14px; color: var(--navy); }
+  .fc-role { font-size: 12px; color: var(--mid-gray); }
+  .fc-tag {
+    display: inline-block; padding: 4px 12px;
+    border-radius: 50px; font-size: 11px; font-weight: 500;
+    margin: 3px 3px 3px 0;
+  }
+  .tag-red { background: var(--red-light); color: var(--red); }
+  .tag-navy { background: var(--navy-faint); color: var(--navy); }
+  .tag-gold { background: var(--gold-light); color: #9A7E00; }
+  .fc-match {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid rgba(30,48,64,0.08);
+  }
+  .fc-match-label { font-size: 12px; color: var(--mid-gray); }
+  .fc-match-value { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: var(--red); }
+  .floating-pill {
+    position: absolute; background: white; border-radius: 50px;
+    padding: 10px 16px; box-shadow: 0 8px 24px rgba(30,48,64,0.12);
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500; color: var(--navy);
+    white-space: nowrap;
+  }
+  .pill-icon { font-size: 16px; }
+  .pill-1 { top: -30px; left: -40px; animation: floatPill1 4s ease-in-out infinite; }
+  .pill-2 { bottom: 20px; left: -50px; animation: floatPill2 5s ease-in-out infinite; }
+  @keyframes floatPill1 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes floatPill2 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+  /* ───── SECTIONS COMMON ───── */
+  section { padding: 100px 5%; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--red); margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 24px; height: 2px; background: var(--red);
+  }
+  .section-title {
+    font-size: clamp(28px, 3.5vw, 46px);
+    font-weight: 700; line-height: 1.15;
+    letter-spacing: -1px; color: var(--navy);
+    margin-bottom: 20px;
+  }
+  .section-sub { font-size: 17px; color: var(--mid-gray); font-weight: 300; line-height: 1.6; max-width: 540px; }
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ───── LOGOS BAND ───── */
+  .logos-band {
+    background: var(--navy); padding: 28px 5%;
+    overflow: hidden;
+  }
+  .logos-track {
+    display: flex; gap: 60px; align-items: center;
+    animation: scroll 25s linear infinite;
+    width: max-content;
+  }
+  .logos-track span {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 15px; color: rgba(255,255,255,0.35);
+    letter-spacing: 1px; white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .logos-track span.sep { color: var(--red); opacity: 0.6; font-size: 8px; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ───── SERVICES ───── */
+  .services-section { background: var(--off-white); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px; margin-top: 56px;
+  }
+  .service-card {
+    background: white; border-radius: 24px;
+    padding: 36px 32px;
+    border: 1px solid rgba(30,48,64,0.08);
+    transition: transform .25s, box-shadow .25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--red); transform: scaleX(0);
+    transform-origin: left; transition: transform .3s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(30,48,64,0.1); }
+  .service-icon {
+    width: 56px; height: 56px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin-bottom: 20px;
+  }
+  .service-card h3 {
+    font-size: 20px; font-weight: 700; color: var(--navy);
+    margin-bottom: 12px; letter-spacing: -0.3px;
+  }
+  .service-card p { font-size: 15px; color: var(--mid-gray); line-height: 1.65; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+
+  /* ───── HOW IT WORKS ───── */
+  .process-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0; margin-top: 56px; position: relative;
+  }
+  .process-grid::after {
+    content: ''; position: absolute;
+    top: 36px; left: 10%; right: 10%; height: 1px;
+    background: repeating-linear-gradient(90deg, var(--red) 0, var(--red) 8px, transparent 8px, transparent 16px);
+    z-index: 0;
+  }
+  .process-step { padding: 0 24px; text-align: center; position: relative; z-index: 1; }
+  .step-number {
+    width: 72px; height: 72px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800;
+    margin: 0 auto 24px;
+    background: white; border: 2px solid rgba(30,48,64,0.1);
+    color: var(--navy); transition: all .3s;
+  }
+  .process-step:hover .step-number {
+    background: var(--navy); color: white; border-color: var(--navy);
+    transform: scale(1.1);
+  }
+  .process-step h3 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .process-step p { font-size: 14px; color: var(--mid-gray); line-height: 1.6; }
+
+  /* ───── EXPERTISE ───── */
+  .expertise-section { background: var(--navy); color: white; }
+  .expertise-section .section-label { color: var(--gold); }
+  .expertise-section .section-label::before { background: var(--gold); }
+  .expertise-section .section-title { color: white; }
+  .expertise-section .section-sub { color: rgba(255,255,255,0.55); }
+  .expertise-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 48px; margin-top: 56px; align-items: start;
+  }
+  .expertise-left { }
+  .expertise-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .e-pill {
+    padding: 8px 18px; border-radius: 50px;
+    font-size: 14px; font-weight: 500;
+    background: rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: all .2s; cursor: default;
+  }
+  .e-pill:hover { background: rgba(232,35,26,0.2); border-color: var(--red); color: white; }
+  .expertise-right { }
+  .big-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 120px; font-weight: 800;
+    line-height: 1; color: rgba(255,255,255,0.06);
+    letter-spacing: -5px; position: absolute;
+    top: -20px; right: 0;
+  }
+  .expertise-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 28px;
+    margin-bottom: 16px; position: relative;
+    transition: background .2s;
+  }
+  .expertise-card:hover { background: rgba(255,255,255,0.08); }
+  .expertise-card h4 { font-size: 16px; font-weight: 700; color: white; margin-bottom: 8px; }
+  .expertise-card p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+  .ec-icon { font-size: 28px; margin-bottom: 12px; }
+
+  /* ───── TESTIMONIALS ───── */
+  .testimonials-section { background: var(--off-white); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 56px; }
+  .testi-card {
+    background: white; border-radius: 24px; padding: 32px;
+    border: 1px solid rgba(30,48,64,0.08);
+    position: relative;
+  }
+  .testi-quote {
+    font-size: 48px; font-family: 'Syne', sans-serif; font-weight: 800;
+    color: var(--red); line-height: 1; margin-bottom: 16px; opacity: 0.8;
+  }
+  .testi-text { font-size: 15px; line-height: 1.7; color: var(--dark-gray); font-style: italic; margin-bottom: 24px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700;
+    color: white; background: var(--navy); flex-shrink: 0;
+  }
+  .testi-name { font-weight: 600; font-size: 14px; color: var(--navy); }
+  .testi-role { font-size: 12px; color: var(--mid-gray); }
+  .testi-stars { color: var(--gold); font-size: 13px; margin-top: 2px; }
+
+  /* ───── CTA ───── */
+  .cta-section {
+    background: var(--red);
+    padding: 100px 5%; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before, .cta-section::after {
+    content: ''; position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .cta-section::before { width: 600px; height: 600px; top: -200px; left: -100px; }
+  .cta-section::after { width: 400px; height: 400px; bottom: -150px; right: -50px; }
+  .cta-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+  .cta-section h2 {
+    font-size: clamp(32px, 4vw, 52px); font-weight: 800;
+    color: white; letter-spacing: -1.5px; margin-bottom: 16px;
+  }
+  .cta-section p { font-size: 18px; color: rgba(255,255,255,0.75); margin-bottom: 40px; font-weight: 300; }
+  .btn-white {
+    background: white; color: var(--red);
+    padding: 18px 40px; border-radius: 50px;
+    font-size: 16px; font-weight: 600;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-white:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.15); }
+  .btn-white-outline {
+    background: transparent; color: white;
+    padding: 18px 40px; border-radius: 50px;
+    font-size: 16px; font-weight: 500;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+    border: 2px solid rgba(255,255,255,0.4); transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-white-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* ───── CONTACT ───── */
+  .contact-section { background: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; margin-top: 56px; align-items: start; }
+  .contact-info { }
+  .contact-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 32px; }
+  .contact-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+    background: var(--navy-faint);
+  }
+  .contact-item h4 { font-size: 14px; color: var(--mid-gray); margin-bottom: 4px; }
+  .contact-item p { font-size: 16px; font-weight: 500; color: var(--navy); }
+  .contact-form { background: var(--off-white); border-radius: 28px; padding: 40px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 500; color: var(--navy); margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 14px 18px;
+    border: 1.5px solid rgba(30,48,64,0.12);
+    border-radius: 12px; font-family: 'DM Sans', sans-serif;
+    font-size: 15px; color: var(--navy); background: white;
+    transition: border-color .2s, box-shadow .2s; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--red); box-shadow: 0 0 0 3px rgba(232,35,26,0.08);
+  }
+  .form-group textarea { resize: vertical; min-height: 130px; }
+  .form-submit {
+    width: 100%; padding: 16px; border-radius: 12px;
+    background: var(--navy); color: white; border: none;
+    font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500;
+    cursor: pointer; transition: all .2s; letter-spacing: 0.3px;
+  }
+  .form-submit:hover { background: var(--navy-light); transform: translateY(-1px); }
+
+  /* ───── FOOTER ───── */
+  footer { background: var(--navy); color: white; padding: 64px 5% 32px; }
+  .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.45); margin-top: 16px; line-height: 1.7; max-width: 280px; }
+  .footer-col h5 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 16px; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; }
+  .footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,0.65); text-decoration: none; margin-bottom: 10px; transition: color .2s; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; }
+  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.35); }
+  .footer-gold { color: var(--gold); font-size: 13px; }
+  .footer-logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; color: white; }
+
+  /* ───── RESPONSIVE ───── */
+  @media (max-width: 1024px) {
+    .hero-visual { display: none; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    .process-grid::after { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .testi-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ───── LOGO SVG ───── */
+  .logo-svg-wrapper { display: flex; align-items: center; gap: 10px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="4" width="60" height="64" rx="20" fill="white" stroke="#1E3040" stroke-width="5"/>
+      <!-- m letter red -->
+      <path d="M14 50 Q14 36 20 36 Q26 36 26 44 Q26 36 32 36 Q38 36 38 50" stroke="#E8231A" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <!-- eye dot -->
+      <circle cx="26" cy="54" r="3" fill="#2C3642"/>
+      <!-- gold smile bar -->
+      <rect x="16" y="60" width="20" height="5" rx="2.5" fill="#F0C94A"/>
+    </svg>
+    <span class="nav-logo-text">Lymco</span>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#process">Processus</a>
+    <a href="#temoignages">Témoignages</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Nous contacter</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#expertise" onclick="toggleMenu()">Expertise</a>
+  <a href="#process" onclick="toggleMenu()">Processus</a>
+  <a href="#temoignages" onclick="toggleMenu()">Témoignages</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#contact" class="btn-primary" onclick="toggleMenu()" style="width:fit-content">Nous contacter →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Cabinet de recrutement spécialisé IT & Corporate
+    </div>
+    <h1>Les talents tech<br>qu'il vous <em>faut,</em><br>dès maintenant.</h1>
+    <p class="hero-sub">Lymco connecte les entreprises avec les profils IT & corporate d'exception. Rapidité, précision, résultats.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Recruter un talent →</a>
+      <a href="#process" class="btn-secondary">Notre approche</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">98<span>%</span></div>
+        <div class="stat-label">Taux de satisfaction</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">30<span>j</span></div>
+        <div class="stat-label">Délai moyen de placement</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">500<span>+</span></div>
+        <div class="stat-label">Profils placés</div>
+      </div>
+    </div>
+  </div>
+  <!-- HERO VISUAL -->
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="fc-bg2"></div>
+      <div class="fc-bg1"></div>
+      <div class="floating-card fc-main">
+        <div class="fc-header">
+          <div class="fc-avatar">AS</div>
+          <div>
+            <div class="fc-name">Alexandre S.</div>
+            <div class="fc-role">Lead DevOps · Paris</div>
+          </div>
+        </div>
+        <div>
+          <span class="fc-tag tag-red">Kubernetes</span>
+          <span class="fc-tag tag-navy">AWS</span>
+          <span class="fc-tag tag-gold">Terraform</span>
+          <span class="fc-tag tag-navy">CI/CD</span>
+          <span class="fc-tag tag-red">Python</span>
+        </div>
+        <div class="fc-match">
+          <span class="fc-match-label">Compatibilité poste</span>
+          <span class="fc-match-value">97%</span>
+        </div>
+      </div>
+      <div class="floating-pill pill-1">
+        <span class="pill-icon">⚡</span> Disponible immédiatement
+      </div>
+      <div class="floating-pill pill-2">
+        <span class="pill-icon">✓</span> Profil validé par Lymco
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS BAND -->
+<div class="logos-band">
+  <div class="logos-track" id="track">
+    <span>Startups</span><span class="sep">●</span>
+    <span>Scale-ups</span><span class="sep">●</span>
+    <span>Grands Comptes</span><span class="sep">●</span>
+    <span>ETI</span><span class="sep">●</span>
+    <span>Fintech</span><span class="sep">●</span>
+    <span>E-commerce</span><span class="sep">●</span>
+    <span>Industrie</span><span class="sep">●</span>
+    <span>Conseil</span><span class="sep">●</span>
+    <span>SaaS</span><span class="sep">●</span>
+    <span>Banque & Finance</span><span class="sep">●</span>
+    <!-- Duplicate for infinite scroll -->
+    <span>Startups</span><span class="sep">●</span>
+    <span>Scale-ups</span><span class="sep">●</span>
+    <span>Grands Comptes</span><span class="sep">●</span>
+    <span>ETI</span><span class="sep">●</span>
+    <span>Fintech</span><span class="sep">●</span>
+    <span>E-commerce</span><span class="sep">●</span>
+    <span>Industrie</span><span class="sep">●</span>
+    <span>Conseil</span><span class="sep">●</span>
+    <span>SaaS</span><span class="sep">●</span>
+    <span>Banque & Finance</span><span class="sep">●</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="reveal">
+    <div class="section-label">Nos services</div>
+    <h2 class="section-title">Ce que nous faisons<br>pour vous</h2>
+    <p class="section-sub">De la définition du besoin à l'intégration du candidat, nous gérons l'ensemble du processus.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon" style="background:#FFF0EF;">💻</div>
+      <h3>Recrutement IT</h3>
+      <p>Développeurs, DevOps, architectes, data scientists, RSSI… Nous sourçons les profils techniques les plus demandés avec une précision chirurgicale.</p>
+      <div class="service-tags">
+        <span class="fc-tag tag-red">Développement</span>
+        <span class="fc-tag tag-navy">Data</span>
+        <span class="fc-tag tag-gold">Cloud</span>
+        <span class="fc-tag tag-navy">Cybersécurité</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon" style="background:#EDF1F5;">🏢</div>
+      <h3>Recrutement Corporate</h3>
+      <p>Directeurs, managers, fonctions support — RH, Finance, Marketing, Juridique. Des profils stratégiques qui font la différence.</p>
+      <div class="service-tags">
+        <span class="fc-tag tag-navy">Direction</span>
+        <span class="fc-tag tag-gold">Management</span>
+        <span class="fc-tag tag-red">Fonctions support</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon" style="background:#FFFBEE;">🎯</div>
+      <h3>Chasse de têtes</h3>
+      <p>Pour les postes stratégiques ou les profils rares, nous activons notre réseau et allons chercher les talents là où ils se trouvent.</p>
+      <div class="service-tags">
+        <span class="fc-tag tag-gold">Profils rares</span>
+        <span class="fc-tag tag-navy">Executive</span>
+        <span class="fc-tag tag-red">Confidentiel</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon" style="background:#EDF1F5;">⚡</div>
+      <h3>Recrutement Sprint</h3>
+      <p>Besoin urgent ? Notre mode sprint vous garantit une sélection de profils qualifiés en moins de 72h. La rapidité sans compromis sur la qualité.</p>
+      <div class="service-tags">
+        <span class="fc-tag tag-navy">72h</span>
+        <span class="fc-tag tag-red">Urgent</span>
+        <span class="fc-tag tag-gold">Garanti</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="reveal" style="text-align:center;">
+    <div class="section-label">Notre méthode</div>
+    <h2 class="section-title">Un processus clair,<br>des résultats rapides</h2>
+    <p class="section-sub" style="margin: 0 auto;">Quatre étapes éprouvées pour vous trouver le candidat idéal, sans perdre de temps.</p>
+  </div>
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="step-number">01</div>
+      <h3>Briefing</h3>
+      <p>Nous analysons vos besoins, la culture de votre entreprise et le profil exact que vous recherchez.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-number">02</div>
+      <h3>Sourcing</h3>
+      <p>Activation de notre réseau, chasse active et sélection rigoureuse des candidatures pertinentes.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-number">03</div>
+      <h3>Évaluation</h3>
+      <p>Entretiens approfondis, tests techniques si nécessaire. Seuls les meilleurs profils vous sont présentés.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-number">04</div>
+      <h3>Intégration</h3>
+      <p>Suivi post-placement pour garantir une intégration réussie et votre satisfaction totale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="expertise-section" id="expertise">
+  <div class="expertise-grid">
+    <div class="expertise-left reveal">
+      <div class="section-label">Notre expertise</div>
+      <h2 class="section-title" style="color:white;">Spécialistes des<br>métiers tech depuis<br>le premier jour.</h2>
+      <p class="section-sub">Nous ne sommes pas un cabinet généraliste. Notre ADN, c'est l'IT. Chaque consultant Lymco parle le même langage que vos équipes tech.</p>
+      <div class="expertise-pills">
+        <span class="e-pill">React / Vue / Angular</span>
+        <span class="e-pill">Node.js / Python / Go</span>
+        <span class="e-pill">AWS / GCP / Azure</span>
+        <span class="e-pill">DevOps / SRE</span>
+        <span class="e-pill">Data Engineering</span>
+        <span class="e-pill">Machine Learning</span>
+        <span class="e-pill">Cybersécurité</span>
+        <span class="e-pill">Product Management</span>
+        <span class="e-pill">UX / UI Design</span>
+        <span class="e-pill">CTO / DSI</span>
+        <span class="e-pill">Kubernetes / Docker</span>
+        <span class="e-pill">Blockchain</span>
+      </div>
+    </div>
+    <div class="expertise-right reveal">
+      <div class="expertise-card">
+        <div class="ec-icon">🔍</div>
+        <h4>Qualification technique</h4>
+        <p>Nos consultants évaluent réellement les compétences techniques, pas seulement le CV. Tests de code, challenges techniques, mise en situation.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="ec-icon">🌐</div>
+        <h4>Réseau actif</h4>
+        <p>Des milliers de profils IT qualifiés dans notre base, dont une majorité de candidats passifs non accessibles sur les jobboards.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="ec-icon">📊</div>
+        <h4>Veille marché continue</h4>
+        <p>Salaires, tendances, compétences émergentes — nous vous conseillons avec les données du marché pour rester compétitif.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="temoignages">
+  <div class="reveal" style="text-align:center;">
+    <div class="section-label">Témoignages</div>
+    <h2 class="section-title">Ce que disent nos clients</h2>
+    <p class="section-sub" style="margin:0 auto;">La confiance de nos clients est notre meilleure récompense.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Lymco a trouvé notre CTO en moins de 3 semaines. Une performance exceptionnelle que nous n'aurions jamais cru possible. Le profil correspondait parfaitement à nos attentes techniques et humaines.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MB</div>
+        <div>
+          <div class="testi-name">Marie B.</div>
+          <div class="testi-role">CEO · Scale-up SaaS, Paris</div>
+          <div class="testi-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Contrairement à d'autres cabinets, l'équipe Lymco comprend vraiment les enjeux techniques. Ils ne nous envoient que des profils vraiment qualifiés. Un vrai gain de temps.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">TL</div>
+        <div>
+          <div class="testi-name">Thomas L.</div>
+          <div class="testi-role">DSI · Groupe industriel, Lyon</div>
+          <div class="testi-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Réactivité, professionnalisme, et un suivi post-placement irréprochable. Nous faisons désormais appel à Lymco pour tous nos recrutements IT et corporate.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SC</div>
+        <div>
+          <div class="testi-name">Sophie C.</div>
+          <div class="testi-role">DRH · Fintech, Paris</div>
+          <div class="testi-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <h2>Prêt à trouver votre prochain talent ?</h2>
+    <p>Discutons de votre besoin — un échange de 20 minutes suffit pour démarrer.</p>
+    <div class="cta-btns">
+      <a href="#contact" class="btn-white">Prendre rendez-vous →</a>
+      <a href="mailto:rh@lymcoparis.fr" class="btn-white-outline">rh@lymcoparis.fr</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="reveal">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Parlons de votre<br>projet de recrutement</h2>
+    <p class="section-sub">Remplissez le formulaire ou contactez-nous directement. Réponse garantie sous 24h.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <h4>Email</h4>
+          <p>rh@lymcoparis.fr</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Localisation</h4>
+          <p>75 avenue Parmentier<br>75011 Paris</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <h4>Disponibilité</h4>
+          <p>Lun–Ven, 9h–18h</p>
+        </div>
+      </div>
+      <div style="margin-top: 8px; padding: 24px; background: var(--navy-faint); border-radius: 20px;">
+        <p style="font-size: 15px; color: var(--navy); font-weight: 500; margin-bottom: 8px;">⚡ Besoin urgent ?</p>
+        <p style="font-size: 14px; color: var(--mid-gray); line-height: 1.6;">Notre mode Sprint vous garantit des profils sélectionnés en moins de 72h. Mentionnez-le dans votre message.</p>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom *</label>
+          <input type="text" placeholder="Jean">
+        </div>
+        <div class="form-group">
+          <label>Nom *</label>
+          <input type="text" placeholder="Dupont">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email professionnel *</label>
+        <input type="email" placeholder="jean.dupont@entreprise.fr">
+      </div>
+      <div class="form-group">
+        <label>Entreprise</label>
+        <input type="text" placeholder="Nom de votre entreprise">
+      </div>
+      <div class="form-group">
+        <label>Type de recrutement</label>
+        <select>
+          <option value="">Sélectionnez...</option>
+          <option>Recrutement IT</option>
+          <option>Recrutement Corporate</option>
+          <option>Chasse de têtes</option>
+          <option>Recrutement Sprint (urgent)</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Votre message *</label>
+        <textarea placeholder="Décrivez le profil que vous recherchez, le contexte du poste, vos délais…"></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Envoyer ma demande →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo-text">Lymco</div>
+      <p>Cabinet de recrutement spécialisé IT & Corporate. Nous connectons les talents d'exception avec les entreprises qui les méritent.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="#services">Recrutement IT</a>
+      <a href="#services">Recrutement Corporate</a>
+      <a href="#services">Chasse de têtes</a>
+      <a href="#services">Recrutement Sprint</a>
+    </div>
+    <div class="footer-col">
+      <h5>Cabinet</h5>
+      <a href="#expertise">Notre expertise</a>
+      <a href="#process">Notre méthode</a>
+      <a href="#temoignages">Références</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Légal</h5>
+      <a href="#">Mentions légales</a>
+      <a href="#">Politique de confidentialité</a>
+      <a href="#">CGV</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2019–2026 Lymco. Tous droits réservés.</p>
+    <p class="footer-gold">Fait avec ♥ en France</p>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form
+  function handleSubmit() {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ Message envoyé !';
+    btn.style.background = '#1E3040';
+    btn.style.opacity = '0.8';
+    setTimeout(() => {
+      btn.textContent = 'Envoyer ma demande →';
+      btn.style.opacity = '1';
+    }, 3000);
+  }
+</script>
+</body>
+</html>
